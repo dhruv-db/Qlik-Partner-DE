@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/databridge-dark-design-system-4f9591dc-1a74-419d-9e68-ba868b6d8e57/colors_and_type.css">
+  <link rel="stylesheet" href="_ds/databridge-dark-design-system-4f9591dc-1a74-419d-9e68-ba868b6d8e57/styles.css">
+  <script src="_ds/databridge-dark-design-system-4f9591dc-1a74-419d-9e68-ba868b6d8e57/_ds_bundle.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#050520"></rect><text x="50" y="46" font-family="Inter,Arial" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">db×in</text><text x="50" y="66" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#FFCD00" text-anchor="middle" font-style="italic">partner</text></svg></template>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    @keyframes v4-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes ring-spin { to { transform: rotate(360deg); } }
+    .v6-ring { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .v6-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #5B3FD6 0%, #5B3FD6 55%, #FFCD00 78%, #FFE680 88%, #5B3FD6 100%); animation: ring-spin 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1 both; animation-delay: 400ms; }
+    .v6-ring::after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: #050520; }
+    .v6-ring img { position: relative; z-index: 1; }
+    .v6-spinner { width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(91,63,214,0.35); border-top-color: #FFCD00; animation: ring-spin 800ms linear infinite; }
+    a { color: inherit; text-decoration: none; }
+    .v4-copy > * { animation: v4-in 640ms ease-out both; }
+    .v4-copy > *:nth-child(1) { animation-delay: 40ms; }
+    .v4-copy > *:nth-child(2) { animation-delay: 110ms; }
+    .v4-copy > *:nth-child(3) { animation-delay: 180ms; }
+    .v6-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+    @media (min-width: 1181px) { .v4-copy { justify-content: flex-start !important; } .v6-hero h1 { margin-top: -10px; } }
+    .v6-card { transition: transform 180ms ease, box-shadow 180ms ease; }
+    .v6-card:hover { transform: translateY(-3px); }
+    .v6-card:hover .v6-card-cta { color: #FFCD00; }
+    .no-sb::-webkit-scrollbar, .no-sb *::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+    .no-sb, .no-sb * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    .v6-demo { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 186px; cursor: pointer; font-size: 14.5px; font-weight: 700; color: #fff; padding: 12px 18px; border: none; border-radius: 12px; background: #5B3FD6; transition: background 180ms ease; }
+    .v6-demo:hover { background: #6a4ee6; }
+    .v6-demos .v6-demo.v6-gold { background: linear-gradient(135deg, #FFE680 0%, #FFCD00 55%, #F5B700 100%); box-shadow: 0 14px 34px rgba(255,205,0,0.22); }
+    .v6-demos .v6-demo.v6-gold:hover { background: linear-gradient(135deg, #FFEE9E 0%, #FFD933 55%, #FFC61A 100%); }
+    .v6-demos .v6-demo.v6-gold .v6-demo-label, .v6-demos .v6-demo.v6-gold .v6-demo-arrow { color: #050520 !important; }
+    .v6-demo:hover .v6-demo-arrow { transform: translateX(3px); }
+    .v6-demo-arrow { display: inline-block; transition: transform 180ms ease; }
+    .v6-bottomnav { display: none; }
+    .v6-mobcontacts { display: none; }
+    .v6-person { display: flex; align-items: center; gap: 13px; }
+    .v6-inics { display: block; background: #050520; isolation: isolate; line-height: 0; transform: translateY(-3px); }
+    .v6-inics img { height: 42px; width: auto; display: block; filter: grayscale(1) invert(1) brightness(1.35); mix-blend-mode: screen; }
+    @media (max-width: 1180px) {
+      .v6-root { height: auto !important; overflow: visible !important; }
+      .v6-hero { grid-template-columns: 1fr; gap: 32px; justify-items: center; }
+      .v4-copy { align-items: center !important; text-align: center !important; max-width: 640px; margin: 0 auto; }
+      .v6-hero h1 { text-align: center; }
+      .v6-subquote { text-align: center; margin-left: auto; margin-right: auto; }
+      .v6-bullets { align-items: center; width: fit-content; margin-left: auto !important; margin-right: auto !important; }
+      .v6-cta { display: flex; justify-content: center; width: 100%; }
+      .v6-trust { justify-content: center; width: 100%; }
+      .v6-video-col { max-width: 640px; margin: 0 auto; width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .v6-root { height: 100dvh !important; overflow: hidden !important; }
+      .v6-root header, .v6-root main, .v6-root footer > div { padding-left: 20px !important; padding-right: 20px !important; }
+      .v6-root header { padding-top: 22px !important; justify-content: center !important; gap: 12px; }
+      .v6-partner { display: none !important; }
+      .v6-inics img { height: 37px; }
+      .v6-mobcontacts { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+      .v6-mobcontacts a { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 12px; background: rgba(15,10,53,0.9); border: 1px solid #353060; border-radius: 12px; }
+      .v6-mobcontacts .v6-av { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+      .v6-mobcontacts b { display: block; font-size: 12.5px; font-weight: 700; color: #F2EAE2; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .v6-mobcontacts em { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a93b0; line-height: 1.3; }
+      .v6-root main { align-items: stretch !important; }
+      /* single column, evenly divided: headline / video / Alex */
+      .v6-hero { display: flex !important; flex-direction: column; justify-content: space-evenly; align-items: stretch !important; gap: 0; padding: 4px 0 !important; height: 100%; }
+      .v4-copy { display: contents !important; }
+      .v6-video-col { display: flex !important; flex-direction: column; order: 2; min-width: 0; gap: 0 !important; }
+      .v6-headgroup { display: block !important; order: 1; }
+      .v6-hero h1 { font-size: 27px !important; line-height: 1.18 !important; letter-spacing: -0.5px !important; margin: 0 !important; text-align: center; }
+      .v6-subquote { display: block !important; text-align: center; margin: 12px auto 0 !important; max-width: 300px; font-size: 12.5px !important; }
+      .v6-subquote span { font-size: 10px !important; }
+      .v6-headgroup { margin: 0 !important; }
+      .v6-video { margin: 0; }
+      .v6-cta { display: none !important; }
+      .v6-demos { display: flex !important; flex-direction: column !important; align-items: stretch; gap: 0 !important; margin-top: 14px; }
+      .v6-demos-kicker { display: none !important; }
+      .v6-demos > div { display: flex !important; flex-wrap: nowrap !important; justify-content: center; gap: 10px !important; }
+      .v6-demos .v6-demo { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 10px; background: #5B3FD6; border: 1px solid rgba(160,138,255,0.85); border-radius: 12px; }
+      .v6-demos .v6-demo .v6-demo-label { color: #fff !important; }
+      .v6-demo-name { display: none !important; }
+      .v6-demo-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #F2EAE2; white-space: nowrap; }
+      .v6-demo-long { display: none !important; }
+      .v6-demo-short { display: inline !important; }
+      .v6-nav-links { display: none !important; }
+      .v6-bullets { display: none !important; }
+      .v6-video-title { display: none !important; }
+      .v6-trust { display: none !important; }
+      .v6-li { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+      .v6-play { width: 58px !important; height: 58px !important; }
+      .v6-play svg { width: 20px; height: 23px; }
+      .v6-book img { display: block !important; width: 38px !important; height: 38px !important; border: 2px solid rgba(91,63,214,0.55) !important; }
+      /* subquote shown above via order */
+      /* trust strip: one quiet line, dot-separated */
+      .v6-root footer { margin-bottom: 148px; border-top: none !important; padding: 0 0 12px !important; }
+      /* margin superseded below */
+      .v6-root footer > div { gap: 0 7px; flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
+      .v6-root footer > div::-webkit-scrollbar { display: none; }
+      .v6-root footer > div::before, .v6-root footer > div::after { content: ""; flex: 1 0 20px; }
+      .v6-trustedby { display: none !important; }
+      .v6-root footer > div { gap: 0 18px !important; align-items: center !important; }
+      .v6-root footer > div > span { height: 16px !important; width: 48px !important; }
+      .v6-root footer img { max-height: 100% !important; max-width: 100% !important; height: auto !important; width: auto !important; margin-left: 0 !important; }
+      .v6-root footer img[alt="Zurich"] { height: 18px !important; }
+      .v6-root footer img[alt="Siemens"] { height: 13px !important; }
+      .v6-root footer img[alt="Tamedia"] { height: 17px !important; }
+      .v6-root footer img[alt="Santander"] { height: 22px !important; }
+      .v6-root footer span { font-size: 8.5px !important; letter-spacing: 0.04em !important; color: #8a93b0 !important; white-space: nowrap; }
+      .v6-full { display: none !important; }
+      .v6-root footer span + span::before { content: "· "; color: #5B3FD6; margin-right: 7px; }
+      .v6-root footer span span::before { content: none !important; }
+      .v6-trustedby + span::before { content: none !important; }
+      /* bottom action area */
+      .v6-bottomnav { display: flex; flex-direction: column; align-items: stretch; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 18px 20px calc(44px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(5,5,32,0) 0%, #050520 32%); }
+      .v6-book { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; background: linear-gradient(135deg, #FFE066 0%, #FFCD00 55%, #F5B700 100%); color: #1a1500; font-size: 16px; font-weight: 800; }
+      .v6-nav-links { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+      .v6-nav-links a { flex: 0 1 46%; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; font-size: 13px; font-weight: 700; color: #F2EAE2; background: rgba(91,63,214,0.16); border: none; border-radius: 12px; text-decoration: none; padding: 0 10px; }
+      .v6-nav-links a::after { content: "→"; color: #FFCD00; }
+      .v6-nav-links a:active { background: rgba(91,63,214,0.3); }
+      .v6-nav-links span { display: none; }
+      .v6-root footer { margin-bottom: 132px; border-top: none !important; padding: 0 0 4px !important; }
+    }
+    @media (max-width: 640px) and (max-height: 620px) {
+      .v6-root { height: auto !important; overflow: visible !important; }
+      .v6-hero { gap: 20px; padding: 16px 0 !important; }
+    }
+    @media (max-height: 720px) and (min-width: 1181px) {
+      .v6-root { height: auto !important; min-height: 100vh; overflow: visible !important; }
+    }
+  </style>
+</helmet>
+<div class="v6-root" style="height: 100vh; overflow: hidden; display: flex; flex-direction: column; position: relative; background: #050520; color: #fff; font-family: var(--font); line-height: 1.5;">
+  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(50% 45% at 70% -6%, rgba(91,63,214,0.24), transparent 62%), radial-gradient(55% 50% at 12% 108%, rgba(91,63,214,0.14), transparent 70%), radial-gradient(38% 42% at 92% 62%, rgba(255,205,0,0.07), transparent 65%);"></div>
+
+  <header style="position: relative; z-index: 2; width: 100%; max-width: 1440px; margin: 0 auto; padding: 26px 40px 0; display: flex; align-items: center; justify-content: space-between;" data-screen-label="Header">
+    <div style="display: flex; align-items: center; gap: 22px; min-width: 0;">
+      <a href="https://www.databridge.ch" target="_blank" rel="noopener" aria-label="databridge" style="display: flex; align-items: center; line-height: 0; margin-right: 10px;"><img src="assets/databridge-logo.png" alt="databridge" style="height: 22px; display: block;"></a>
+      <span aria-hidden="true" style="display: flex; align-items: center; font-size: 22px; font-weight: 400; color: #6b76a0; line-height: 1;">×</span>
+      <a href="https://www.inics.de/" target="_blank" rel="noopener" class="v6-inics"><img src="https://cdn.prod.website-files.com/681c5e01bb037df1b82ab7b1/681c6af8886238b2a0ec4cd1_inics-logo-website-gross.avif" alt="inics GmbH"></a>
+    </div>
+    <span class="v6-partner" style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a93b0; font-weight: 700;">Qlik Elite Partner · Seit 2019</span>
+  </header>
+
+  <main style="position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; align-items: center; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 40px;" data-screen-label="Hero">
+    <section class="v6-hero" style="width: 100%; padding: 24px 0 48px;">
+      <div class="v4-copy" style="display: flex; flex-direction: column; justify-content: center; text-align: left; min-width: 0;">
+        <div class="v6-headgroup" style="display: contents;">
+        <h1 style="font-size: clamp(32px, 3.5vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -1.2px; margin: 0 0 22px;">Merck's Führungskräfte erhalten Antworten in <span style="background: linear-gradient(135deg, #FFE680 0%, #FFCD00 55%, #F5B700 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; display: inline-block; transition: transform 160ms ease-out;">{{ secCount }} Sekunden.</span><br>Ihre Kunden auch?</h1>
+        <p class="v6-subquote" style="display: none; margin: -6px 0 24px; font-size: 15.5px; line-height: 1.55; font-weight: 300; font-style: italic; color: #b9c2dd;">„Databridge hat Qlik Cloud in eine mobile-first Executive-Plattform verwandelt — und die BI-Nutzung verdoppelt.“<span style="display: block; margin-top: 8px; font-style: normal; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a93b0;">Dorota Badiere · Merck</span></p>
+        </div>
+        <ul class="v6-bullets" style="list-style: none; margin: 0 0 30px; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+          <li style="font-size: 15px; color: #b9c2dd; padding-left: 28px; position: relative;"><span style="position: absolute; left: 0; top: 0; color: #FFCD00; font-weight: 700;">✓</span>Verlässliche KPIs in Ihrer Tasche</li>
+          <li style="font-size: 15px; color: #b9c2dd; padding-left: 28px; position: relative;"><span style="position: absolute; left: 0; top: 0; color: #FFCD00; font-weight: 700;">✓</span>Generative KI, integriert — fragen Sie in natürlicher Sprache</li>
+          <li style="font-size: 15px; color: #b9c2dd; padding-left: 28px; position: relative;"><span style="position: absolute; left: 0; top: 0; color: #FFCD00; font-weight: 700;">✓</span>Live auf der Qlik Cloud, die Sie bereits nutzen</li>
+        </ul>
+        <div class="v6-trust" style="display: flex; flex-direction: column; gap: 16px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.08);">
+          <span style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #5d688a; font-weight: 700;">Ihre Ansprechpartner bei databridge</span>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px;">
+            <div class="v6-person">
+              <span class="v6-ring"><img src="https://qlik.databridgegroup.ch/media/alex-photo.png" alt="Alex Hausmann, databridge CEO" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;"></span>
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #fff; line-height: 1.2; position: relative;">Alex Hausmann
+                  <a href="https://www.linkedin.com/in/alexhausmann/" target="_blank" rel="noopener" aria-label="Alex Hausmann on LinkedIn" class="v6-li" style="display: inline-flex; color: #B9C2DD;" style-hover="color: #FFD933;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a>
+                </span>
+                <span style="font-size: 13px; color: #b9c2dd; line-height: 1.2;">Gründer (CEO) · Managing Partner</span>
+              </div>
+            </div>
+            <div class="v6-person">
+              <span class="v6-ring"><img src="assets/nicolas-photo.png" alt="Nicolas Dawidowicz, databridge Chief Growth Officer" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; object-position: 50% 32%;"></span>
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #fff; line-height: 1.2; position: relative;">Nicolas Dawidowicz
+                  <a href="https://www.linkedin.com/in/nicolas-dawidowicz-26b3141a/" target="_blank" rel="noopener" aria-label="Nicolas Dawidowicz on LinkedIn" class="v6-li" style="display: inline-flex; color: #B9C2DD;" style-hover="color: #FFD933;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a>
+                </span>
+                <span style="font-size: 13px; color: #b9c2dd; line-height: 1.2;">Chief Growth Officer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="v6-video-col" style="min-width: 0; display: flex; flex-direction: column; gap: 12px;" data-screen-label="Video">
+        <a href="#video" onClick="{{ openVideo }}" class="v6-video" style="display: block; cursor: pointer; position: relative; width: 100%; border-radius: 14px; padding: 6px; background: linear-gradient(160deg, #1c1836 0%, #100c26 40%, #221c3a 70%, #0d0a20 100%); box-shadow: 0 50px 110px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(91,63,214,0.4);">
+          <div style="position: relative; border-radius: 9px; overflow: hidden; aspect-ratio: 16/10; background: #000;">
+            <video ref="{{ teaserRef }}" src="assets/dbmobile-story.mp4" muted="{{ true }}" playsInline="{{ true }}" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+            <img src="assets/video-poster.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ posterOpacity }}; transition: opacity 900ms ease;"></img>
+            <span style="position: absolute; top: 16px; left: 16px; background: rgba(5,5,32,0.72); color: #FFCD00; font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 12px; border-radius: 5px;">Featured by Qlik</span>
+            <span aria-hidden="true" class="v6-play" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: flex; width: 78px; height: 78px; border-radius: 50%; background: rgba(255,205,0,0.95); color: #050520; align-items: center; justify-content: center; box-shadow: 0 12px 44px rgba(255,205,0,0.35);">
+              <svg width="26" height="30" viewBox="0 0 22 26" fill="currentColor" style="margin-left: 4px;"><path d="M0 0 L22 13 L0 26 Z"></path></svg>
+            </span>
+            <span class="v6-video-title" style="position: absolute; left: 18px; bottom: 16px; right: 90px; font-size: 15px; font-weight: 700; color: #fff; line-height: 1.35; text-shadow: 0 1px 8px rgba(0,0,0,0.7);">Wie Merck Entscheidungen auf Führungsebene in 5 Sekunden trifft</span>
+            <span style="position: absolute; bottom: 14px; right: 16px; font-size: 12px; color: #dfe4f2; background: rgba(5,5,32,0.75); padding: 4px 10px; border-radius: 6px;">2:09</span>
+          </div>
+        </a>
+        <div class="v6-demos" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+          <span class="v6-demos-kicker" style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #a8b0cc;">Gesehen? Jetzt selbst ausprobieren — live, ohne Anmeldung</span>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;">
+            <a href="#phone" onClick="{{ openPhone }}" class="v6-demo"><span class="v6-demo-name" style="display: none;">dbMobile</span><span class="v6-demo-label"><span class="v6-demo-long">Mobile App Mock-up</span><span class="v6-demo-short" style="display: none;">Mobile App</span> <span class="v6-demo-arrow" style="color: #FFCD00;">→</span></span></a>
+            <a href="#embed" onClick="{{ openEmbed }}" class="v6-demo"><span class="v6-demo-name" style="display: none;">dbEmbed</span><span class="v6-demo-label"><span class="v6-demo-long">Web-Portal Mock-up</span><span class="v6-demo-short" style="display: none;">Web-Portal</span> <span class="v6-demo-arrow" style="color: #FFCD00;">→</span></span></a>
+            <a href="#demo" onClick="{{ openDemo }}" class="v6-demo v6-gold"><span class="v6-demo-name" style="display: none;">dbEmbed Live</span><span class="v6-demo-label" style="color: #050520;"><span class="v6-demo-long">Web-Portal Demo</span><span class="v6-demo-short" style="display: none;">Demo</span> <span class="v6-demo-arrow" style="color: #050520;">→</span></span></a>
+          </div>
+          <a href="https://assets.qlik.com/image/upload/v1778804408/qlik/docs/resource-library/customer-stories/resource-cs-merck-kgaa-darmstadt-germany-en_qkl7ia.pdf" onClick="{{ openPdf }}" style="margin-top: 18px; display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: #c8cfe4; text-decoration: none; padding: 11px 22px; background: transparent; border: 1px solid rgba(145,155,195,0.45); border-radius: 8px; transition: color 160ms ease, border-color 160ms ease, background 160ms ease;" style-hover="color: #F2EAE2; border-color: rgba(200,207,228,0.85); background: rgba(255,255,255,0.05);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><text x="12" y="17.5" text-anchor="middle" font-size="7" font-family="Inter, sans-serif" font-weight="800" fill="currentColor" stroke="none">PDF</text></svg><span>Vollständige Qlik Case Study →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="position: relative; z-index: 1; padding: 18px 0 22px; border-top: 1px solid rgba(255,255,255,0.10);" data-screen-label="Footer">
+    <div ref="{{ trustStripRef }}" style="width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 48px;">
+      <span class="v6-trustedby" style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: #5d688a; text-transform: uppercase; margin-right: 8px;">Im Einsatz bei</span>
+      <span style="display: flex; align-items: center; justify-content: center; height: 28px; width: 84px;"><img src="https://qlik-outreach-landing.vercel.app/media/logos/merck.png" alt="Merck Group" style="max-height: 100%; max-width: 100%; width: auto; height: auto; filter: grayscale(1) brightness(0) invert(0.72); opacity: 0.9;"></span>
+      <span style="display: flex; align-items: center; justify-content: center; height: 28px; width: 84px;"><img src="https://qlik-outreach-landing.vercel.app/media/logos/zurich.png" alt="Zurich" style="max-height: 100%; max-width: 100%; width: auto; height: auto; filter: grayscale(1) brightness(0) invert(0.72); opacity: 0.9;"></span>
+      <span style="display: flex; align-items: center; justify-content: center; height: 28px; width: 84px;"><img src="https://qlik-outreach-landing.vercel.app/media/logos/baloise.png" alt="Baloise" style="max-height: 100%; max-width: 100%; width: auto; height: auto; filter: grayscale(1) brightness(0) invert(0.72); opacity: 0.9;"></span>
+      <span style="display: flex; align-items: center; justify-content: center; height: 28px; width: 84px;"><img src="https://qlik-outreach-landing.vercel.app/media/logos/siemens.png" alt="Siemens" style="max-height: 100%; max-width: 100%; width: auto; height: auto; filter: grayscale(1) brightness(0) invert(0.72); opacity: 0.9;"></span>
+      <span style="display: flex; align-items: center; justify-content: center; height: 28px; width: 84px;"><img src="assets/tamedia-logo.png" alt="Tamedia" style="max-height: 100%; max-width: 100%; width: auto; height: auto; opacity: 0.9;"></span>
+      <img src="https://qlik-outreach-landing.vercel.app/media/logos/santander.png" alt="Santander" style="margin-left: -20px; height: 44px; width: auto; filter: grayscale(1) brightness(0) invert(0.72); opacity: 0.9;">
+    </div>
+  </footer>
+
+  <nav class="v6-bottomnav" data-screen-label="Mobile Bottom Bar">
+    <div class="v6-mobcontacts">
+      <a href="https://www.linkedin.com/in/alexhausmann/" target="_blank" rel="noopener"><img class="v6-av" src="https://qlik.databridgegroup.ch/media/alex-photo.png" alt=""><span style="min-width: 0;"><b>Alex Hausmann</b><em>Gründer (CEO)</em></span></a>
+      <a href="https://www.linkedin.com/in/nicolas-dawidowicz-26b3141a/" target="_blank" rel="noopener"><img class="v6-av" src="assets/nicolas-photo.png" alt="" style="object-position: 50% 32%;"><span style="min-width: 0;"><b>Nicolas Dawidowicz</b><em>Chief Growth Officer</em></span></a>
+    </div>
+    <div class="v6-nav-links">
+      <a href="#embed" onClick="{{ openEmbed }}">Web-Demo</a>
+      <span aria-hidden="true">·</span>
+      <a href="#phone" onClick="{{ openPhone }}">Mobile Demo</a>
+    </div>
+  </nav>
+
+  <sc-if value="{{ rotateOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Rotate Prompt" onClick="{{ closeAll }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(5,5,32,0.92); display: flex; align-items: center; justify-content: center; padding: 28px; animation: pop-in 260ms ease-out;">
+      <div onClick="{{ stopClick }}" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 340px; background: #0F0A35; border: 1px solid #353060; padding: 28px 24px;">
+        <span aria-hidden="true" style="width: 40px; height: 26px; border: 1.5px solid #5B3FD6; border-radius: 4px; position: relative;"><span style="position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 3px; height: 10px; background: #5B3FD6; border-radius: 1px;"></span></span>
+        <span style="font-size: 17px; font-weight: 700; color: #F2EAE2; line-height: 1.3;">Das Web-Portal wirkt im Querformat am besten.</span>
+        <span style="font-size: 13px; color: #8a93b0; line-height: 1.5; margin-top: -6px;">Drehen Sie Ihr Telefon — oder testen Sie die Mobile App, gebaut für diesen Bildschirm.</span>
+        <a href="#phone" onClick="{{ openPhone }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; background: linear-gradient(135deg, #FFE066 0%, #FFCD00 55%, #F5B700 100%); color: #1a1500; font-size: 15px; font-weight: 800; border-radius: 999px;">Mobile App testen <span aria-hidden="true">→</span></a>
+        <a href="#close" onClick="{{ closeAll }}" style="font-size: 13px; font-weight: 600; color: #b9c2dd; text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px;">Später</a>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ phoneOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="dbMobile Popup" onClick="{{ closeAll }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(5,5,32,0.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; animation: pop-in 260ms ease-out;">
+      <a href="#close" onClick="{{ closeAll }}" style="position: absolute; top: 22px; right: 26px; border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 18px; border-radius: 9px;" style-hover="border-color: #FFCD00;">Schließen ✕</a>
+      <div onClick="{{ stopClick }}" style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+        <div style="zoom: {{ modalPhoneZoom }};">
+          <div style="border-radius: 48px; padding: 4px; background: linear-gradient(155deg, #221d3a 0%, #100c22 45%, #2a2445 75%, #0d0a1e 100%); box-shadow: 0 40px 90px rgba(0,0,0,0.6);">
+            <div style="border-radius: 44px; padding: 8px; background: #050506;">
+              <div class="no-sb" style="position: relative; border-radius: 36px; overflow: hidden; background: #050520;">
+                <div style="opacity: {{ contentOpacity }}; transition: opacity 360ms ease;">
+                  <dc-import name="dbMobile App Partner DE" embedded="{{ true }}" autocycle="{{ false }}" hint-size="402px,874px"></dc-import>
+                </div>
+                <div style="position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #050520; opacity: {{ loaderOpacity }}; pointer-events: {{ loaderPE }}; transition: opacity 420ms ease;">
+                  <span class="v6-spinner"></span>
+                  <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a93b0; font-weight: 700;">dbMobile wird geladen</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span style="background: #FFCD00; color: #1a1500; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 9px; border-radius: 4px; text-transform: uppercase;">Voll interaktiv · einfach antippen</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ embedOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="dbEmbed Popup" onClick="{{ closeAll }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(5,5,32,0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; animation: pop-in 260ms ease-out;">
+      <div onClick="{{ stopClick }}" style="display: flex; flex-direction: column; gap: 12px; width: calc(100vw - 32px); height: calc(100vh - 32px);">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex: none;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 15px; font-weight: 700; color: #fff;">dbEmbed · Analytics-Playground</span>
+            <span style="background: #FFCD00; color: #1a1500; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">Voll interaktiv</span>
+          </div>
+          <a href="#close" onClick="{{ closeAll }}" style="border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 18px; border-radius: 9px; white-space: nowrap;" style-hover="border-color: #FFCD00;">Schließen ✕</a>
+        </div>
+        <div style="position: relative; background: #0a1428; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; box-shadow: 0 40px 90px rgba(0,0,0,0.6); flex: 1; min-height: 0; overflow: hidden;">
+          <div style="height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <div style="zoom: {{ embedModalZoom }}; width: 1360px; height: {{ embedInnerH }}px; opacity: {{ contentOpacity }}; transition: opacity 360ms ease;">
+              <dc-import name="dbEmbed Portal Partner" embedded="{{ true }}" hint-size="1360px,875px" style="height: 100%;"></dc-import>
+            </div>
+          </div>
+          <div style="position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0a1428; opacity: {{ loaderOpacity }}; pointer-events: {{ loaderPE }}; transition: opacity 420ms ease;">
+            <span class="v6-spinner"></span>
+            <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a93b0; font-weight: 700;">dbEmbed Portal wird geladen</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ demoOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Web Portal Demo Popup" onClick="{{ closeAll }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(5,5,32,0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; animation: pop-in 260ms ease-out;">
+      <div onClick="{{ stopClick }}" style="display: flex; flex-direction: column; gap: 12px; width: calc(100vw - 32px); height: calc(100vh - 32px);">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex: none;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 15px; font-weight: 700; color: #fff;">Web-Portal Demo · databridge dbEmbed</span>
+            <span style="background: #FFCD00; color: #1a1500; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">Live-Produkt</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <a href="https://dbembed.databridge.ch/portals" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,205,0,0.55); color: #FFCD00; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 8px 16px; border-radius: 9px; white-space: nowrap; text-decoration: none; transition: background 160ms ease, border-color 160ms ease;" style-hover="background: rgba(255,205,0,0.12); border-color: #FFCD00;">dbembed.databridge.ch/portals <span aria-hidden="true">↗</span></a>
+            <a href="#close" onClick="{{ closeAll }}" style="border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 18px; border-radius: 9px; white-space: nowrap;" style-hover="border-color: #FFCD00;">Schließen ✕</a>
+          </div>
+        </div>
+        <div style="position: relative; background: #0a1428; border: 1px solid rgba(255,205,0,0.35); border-radius: 12px; box-shadow: 0 40px 90px rgba(0,0,0,0.6); flex: 1; min-height: 0; overflow: hidden;">
+          <div style="height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <div style="zoom: {{ embedModalZoom }}; width: 1360px; height: {{ embedInnerH }}px; opacity: {{ contentOpacity }}; transition: opacity 360ms ease;">
+              <dc-import name="dbEmbed Portal" embedded="{{ true }}" hint-size="1360px,875px" style="height: 100%;"></dc-import>
+            </div>
+          </div>
+          <div style="position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0a1428; opacity: {{ loaderOpacity }}; pointer-events: {{ loaderPE }}; transition: opacity 420ms ease;">
+            <span class="v6-spinner"></span>
+            <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a93b0; font-weight: 700;">Web-Portal Demo wird geladen</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ videoOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Video Popup" onClick="{{ closeAll }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(5,5,32,0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; animation: pop-in 260ms ease-out;">
+      <div onClick="{{ stopClick }}" style="display: flex; flex-direction: column; gap: 14px; width: 80vw; max-width: 1180px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+          <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #fff;"><span style="background: #FFCD00; color: #1a1500; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">Featured by Qlik</span>Wie Merck Entscheidungen auf Führungsebene in 5 Sekunden trifft</span>
+          <a href="#close" onClick="{{ closeAll }}" style="border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 18px; border-radius: 9px; white-space: nowrap;" style-hover="border-color: #FFCD00;">Schließen ✕</a>
+        </div>
+        <div style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,0.6);">
+          <video ref="{{ videoModalRef }}" controls="{{ true }}" playsInline="{{ true }}" loop="{{ true }}" preload="none" poster="assets/video-poster.png" style="width: 100%; display: block; background: #000;"></video>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #8a93b0;">Die von Qlik veröffentlichte Story · WorldView, umgesetzt mit databridge</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ pdfOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="PDF Popup" onClick="{{ closeAll }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(5,5,32,0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 32px; animation: pop-in 260ms ease-out;">
+      <div onClick="{{ stopClick }}" style="display: flex; flex-direction: column; gap: 14px; width: 80vw; height: 90vh; max-width: 980px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex: none;">
+          <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #fff;"><span style="border: 1px solid rgba(157,140,240,0.6); color: #c8bcff; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">Qlik Case Study</span>Merck KGaA, Darmstadt, Germany</span>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <a href="{{ pdfSourceUrl }}" onClick="{{ downloadPdf }}" style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #b9c2dd; padding: 8px 4px; white-space: nowrap; cursor: pointer;" style-hover="color: #fff;">Herunterladen ↓</a>
+            <a href="#close" onClick="{{ closeAll }}" style="border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 18px; border-radius: 9px; white-space: nowrap;" style-hover="border-color: #FFCD00;">Schließen ✕</a>
+          </div>
+        </div>
+        <div style="flex: 1; min-height: 0; border-radius: 12px; overflow-y: auto; overflow-x: hidden; background: #1a1a1a; box-shadow: 0 40px 90px rgba(0,0,0,0.6); border: 1px solid rgba(91,63,214,0.35); position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px;">
+          <sc-for list="{{ pdfPages }}" as="pageSrc" hint-placeholder-count="0">
+            <img src="{{ pageSrc }}" style="width: 100%; max-width: 780px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border-radius: 4px; flex: none;">
+          </sc-for>
+          <sc-if value="{{ pdfLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #8a93b0; font-size: 13px;">PDF wird geladen…</div>
+          </sc-if>
+          <sc-if value="{{ pdfError }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #8a93b0; font-size: 13px; text-align: center; padding: 24px;">
+              <span>Vorschau konnte nicht geladen werden.</span>
+              <a href="{{ pdfSourceUrl }}" target="_blank" rel="noopener" style="color: #c8bcff; font-weight: 700;">PDF in neuem Tab öffnen →</a>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  videoModalRef = React.createRef();
+  videoRef = React.createRef();
+  teaserRef = React.createRef();
+  trustStripRef = React.createRef();
+  state = { active: null, loading: false, secCount: 15, teaserPhase: 'poster' };
+
+
+  componentDidMount() {
+    window.addEventListener('keydown', this.onKeyDown);
+    window.addEventListener('resize', this.onResize);
+    this.centerTrustStrip();
+    this.runSecCount();
+  }
+
+  clearTeaserTimers() {
+    clearTimeout(this._teaserT1);
+    clearTimeout(this._teaserT2);
+    clearTimeout(this._teaserT3);
+    if (this._teaserCleanup) { this._teaserCleanup(); this._teaserCleanup = null; }
+  }
+
+  scheduleTeaser() {
+    this.clearTeaserTimers();
+    this._teaserT1 = setTimeout(() => {
+      if (this.state.active) return;
+      const v = this.teaserRef.current;
+      if (!v) { this._teaserT1 = setTimeout(() => this.scheduleTeaser(), 500); return; }
+      const endPeek = () => {
+        this.setState({ teaserPhase: 'poster' });
+        this._teaserT3 = setTimeout(() => { if (v) v.pause(); }, 900);
+      };
+      const startPeek = () => {
+        if (this.state.active) return;
+        v.muted = true;
+        const onTimeUpdate = () => { if (v.currentTime >= 15) endPeek(); };
+        const onSeeked = () => {
+          v.removeEventListener('seeked', onSeeked);
+          v.addEventListener('timeupdate', onTimeUpdate);
+          this._teaserCleanup = () => v.removeEventListener('timeupdate', onTimeUpdate);
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {});
+        };
+        v.addEventListener('seeked', onSeeked);
+        this._teaserCleanup = () => v.removeEventListener('seeked', onSeeked);
+        v.currentTime = 10;
+      };
+      this.setState({ teaserPhase: 'peek' });
+      if (v.readyState >= 1) startPeek();
+      else v.addEventListener('loadedmetadata', startPeek, { once: true });
+    }, 4000);
+  }
+
+  runSecCount() {
+    const seq = [15, 13, 11, 9, 7, 6, 5];
+    let i = 0;
+    const step = () => {
+      this.setState({ secCount: seq[i] });
+      i++;
+      if (i < seq.length) this._secT = setTimeout(step, i < seq.length - 2 ? 90 : 160);
+    };
+    this._secT = setTimeout(step, 500);
+  }
+  centerTrustStrip() {
+    const el = this.trustStripRef.current;
+    if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+  }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.onKeyDown);
+    window.removeEventListener('resize', this.onResize);
+    clearTimeout(this._secT);
+    clearTimeout(this._loadT);
+    this.clearTeaserTimers();
+  }
+
+  onResize = () => {
+    if (this.state.active === 'rotate' && window.innerWidth > window.innerHeight) this.setState({ active: 'embed' });
+    else this.forceUpdate();
+    this.centerTrustStrip();
+  };
+  onKeyDown = (e) => { if (e.key === 'Escape' && this.state.active) this.setState({ active: null }); };
+  startLoad = (target) => {
+    clearTimeout(this._loadT);
+    this.setState({ active: target, loading: true });
+    this._loadT = setTimeout(() => this.setState({ loading: false }), 950);
+  };
+
+  renderVals() {
+    const a = this.state.active;
+    return {
+      videoRef: this.videoRef,
+      videoModalRef: this.videoModalRef,
+      teaserRef: this.teaserRef,
+      teaserPhase: this.state.teaserPhase,
+      posterOpacity: this.state.teaserPhase === 'peek' ? 0 : 1,
+      trustStripRef: this.trustStripRef,
+      secCount: this.state.secCount,
+      phoneOpen: a === 'phone',
+      rotateOpen: a === 'rotate',
+      embedOpen: a === 'embed',
+      demoOpen: a === 'demo',
+      videoOpen: a === 'video',
+      pdfOpen: a === 'pdf',
+      pdfPages: this.state.pdfPages || [],
+      pdfLoading: !(this.state.pdfPages && this.state.pdfPages.length) && !this.state.pdfError,
+      pdfError: !!this.state.pdfError,
+      pdfSourceUrl: 'https://assets.qlik.com/image/upload/v1778804408/qlik/docs/resource-library/customer-stories/resource-cs-merck-kgaa-darmstadt-germany-en_qkl7ia.pdf',
+      downloadPdf: (e) => {
+        e.preventDefault();
+        const src = this._pdfBlobUrl;
+        const name = 'Qlik-Case-Study-Merck-KGaA.pdf';
+        if (src) {
+          const a2 = document.createElement('a');
+          a2.href = src; a2.download = name; a2.rel = 'noopener';
+          document.body.appendChild(a2); a2.click(); a2.remove();
+        } else {
+          window.open('https://assets.qlik.com/image/upload/v1778804408/qlik/docs/resource-library/customer-stories/resource-cs-merck-kgaa-darmstadt-germany-en_qkl7ia.pdf', '_blank', 'noopener');
+        }
+      },
+      openPdf: (e) => {
+        e.preventDefault();
+        this.setState({ active: 'pdf' });
+        if (this.state.pdfPages || this._pdfLoading) return;
+        this._pdfLoading = true;
+        const url = 'https://assets.qlik.com/image/upload/v1778804408/qlik/docs/resource-library/customer-stories/resource-cs-merck-kgaa-darmstadt-germany-en_qkl7ia.pdf';
+        if (window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        fetch(url).then((r) => r.arrayBuffer()).then((buf) => {
+          try { this._pdfBlobUrl = URL.createObjectURL(new Blob([buf.slice(0)], { type: 'application/pdf' })); } catch (err) {}
+          return window.pdfjsLib.getDocument({ data: buf }).promise;
+        }).then(async (doc) => {
+          const pages = [];
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          for (let i = 1; i <= doc.numPages; i++) {
+            const page = await doc.getPage(i);
+            const base = page.getViewport({ scale: 1 });
+            const viewport = page.getViewport({ scale: Math.min(1.3, (780 * dpr) / base.width) });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width; canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            pages.push(canvas.toDataURL('image/jpeg', 0.82));
+            this.setState({ pdfPages: pages.slice() });
+            await new Promise((r) => setTimeout(r, 0));
+          }
+        }).catch(() => { this.setState({ pdfError: true }); });
+      },
+      loaderOpacity: this.state.loading ? 1 : 0,
+      loaderPE: this.state.loading ? 'auto' : 'none',
+      contentOpacity: this.state.loading ? 0 : 1,
+      openPhone: (e) => { e.preventDefault(); this.startLoad('phone'); },
+      openEmbed: (e) => { e.preventDefault(); const portrait = window.innerWidth < 700 && window.innerHeight > window.innerWidth; if (portrait) { this.setState({ active: 'rotate' }); } else { this.startLoad('embed'); } },
+      openDemo: (e) => { e.preventDefault(); const portrait = window.innerWidth < 700 && window.innerHeight > window.innerWidth; if (portrait) { this.setState({ active: 'rotate' }); } else { this.startLoad('demo'); } },
+      openVideo: (e) => { e.preventDefault(); this.clearTeaserTimers(); const t = this.teaserRef.current; if (t) t.pause(); this.setState({ active: 'video', teaserPhase: 'settled' }); setTimeout(() => {
+        const mv = this.videoModalRef.current;
+        if (!mv) return;
+        const onPlaying = () => { mv.muted = false; mv.removeEventListener('playing', onPlaying); };
+        mv.addEventListener('playing', onPlaying);
+        mv.muted = true;
+        if (mv.src !== new URL('assets/dbmobile-story.mp4', location.href).href) { mv.src = 'assets/dbmobile-story.mp4'; mv.load(); }
+        mv.currentTime = 0;
+        const p = mv.play();
+        if (p && p.catch) p.catch(() => {});
+      }, 50); },
+      closeAll: (e) => { e && e.preventDefault && e.preventDefault(); const mv = this.videoModalRef.current; if (mv) mv.pause(); this.setState({ active: null, teaserPhase: 'poster' }); },
+      stopClick: (e) => e.stopPropagation(),
+      modalPhoneZoom: Math.max(0.55, Math.min(0.95, (window.innerHeight * 0.86) / 900)),
+      embedModalZoom: Math.max(0.3, Math.min(1.2, Math.min((window.innerWidth - 34) / 1360, (window.innerHeight - 82) / 873))),
+      embedInnerH: 873,
+    };
+  }
+}
+</script>
+</body>
+</html>
